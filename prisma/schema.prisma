@@ -1,0 +1,11 @@
+﻿generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+enum Plan { FREE BASIC PRO INSIDER }
+enum ArticleStatus { AI_DRAFT FACT_CHECKING NEEDS_REVIEW SCHEDULED PUBLISHED }
+enum ArticleType { BREAKING LONG_FORM OPINION SPECIALTY }
+enum JobStatus { DRAFT PENDING APPROVED FEATURED CLOSED }
+model User { id String @id @default(cuid()) email String @unique name String? plan Plan @default(FREE) freeReadsUsed Int @default(0) emailPrefs Json? stripeCustomerId String? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt articles Article[] jobs JobAd[] }
+model Article { id String @id @default(cuid()) title String slug String @unique summary String? body String? type ArticleType @default(BREAKING) status ArticleStatus @default(AI_DRAFT) category String sources Json? factCheckScore Float? claims Json? mediaUrls String[] authorId String? author User? @relation(fields:[authorId], references:[id]) publishedAt DateTime? createdAt DateTime @default(now()) }
+model JobAd { id String @id @default(cuid()) title String company String location String salary String? type String @default("Full-time") featured Boolean @default(false) status JobStatus @default(PENDING) description String? employerId String? employer User? @relation(fields:[employerId], references:[id]) createdAt DateTime @default(now()) }
+model ModerationFlag { id String @id @default(cuid()) content String reason String score Float status String @default("awaiting_human") action String? createdAt DateTime @default(now()) }
+model MediaAsset { id String @id @default(cuid()) filename String url String type String size Int? tags String[] createdAt DateTime @default(now()) }

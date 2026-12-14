@@ -1,0 +1,1 @@
+﻿{"name":"nexuswire","services":{"app":{"build":{"dockerfile":"Dockerfile"},"ports":["3000:3000"],"healthcheck":"/api/health","environment":{"NODE_ENV":"production","PORT":"3000"}}}}
